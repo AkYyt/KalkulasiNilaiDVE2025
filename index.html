@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Nilai Interaktif</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style tambahan untuk input number agar lebih rapi */
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Kontainer Utama Kalkulator -->
+    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl w-full max-w-lg">
+
+        <!-- Judul -->
+        <h1 class="text-2xl md:text-3xl font-bold text-center text-blue-700 mb-2">
+            Kalkulator Nilai Akhir
+        </h1>
+        <p class="text-center text-gray-600 mb-8">
+            Masukkan nilai (0-100) untuk setiap komponen.
+        </p>
+
+        <!-- Form Input Nilai -->
+        <div class="space-y-5" id="grade-form">
+
+            <!-- 1. Pre/post Test (10%) -->
+            <div>
+                <label for="prePost" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>Pre/post Test</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">10%</span>
+                </label>
+                <input type="number" id="prePost" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 2. Laporan Kasus (10%) -->
+            <div>
+                <label for="laporanKasus" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>Laporan Kasus</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">10%</span>
+                </label>
+                <input type="number" id="laporanKasus" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 3. Referat/JR (10%) -->
+            <div>
+                <label for="referat" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>Referat / Jurnal Reading</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">10%</span>
+                </label>
+                <input type="number" id="referat" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 4. BST/MR/Visite (5%) -->
+            <div>
+                <label for="bst" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>BST / MR / Visite</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">5%</span>
+                </label>
+                <input type="number" id="bst" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 5. Tutorial Klinik (5%) -->
+            <div>
+                <label for="tutorial" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>Tutorial Klinik</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">5%</span>
+                </label>
+                <input type="number" id="tutorial" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 6. Rerata 2 Mini-CEX (10%) -->
+            <div>
+                <label for="minicec" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>Rerata 2 Mini-CEX</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">10%</span>
+                </label>
+                <input type="number" id="minicec" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 7. DOPS (5%) -->
+            <div>
+                <label for="dops" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>DOPS</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">5%</span>
+                </label>
+                <input type="number" id="dops" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 8. Long Case (15%) -->
+            <div>
+                <label for="longCase" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>Long Case</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">15%</span>
+                </label>
+                <input type="number" id="longCase" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+            <!-- 9. Ujian Slide (30%) -->
+            <div>
+                <label for="ujianSlide" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
+                    <span>Ujian Slide</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">30%</span>
+                </label>
+                <input type="number" id="ujianSlide" min="0" max="100" placeholder="0-100"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
+            </div>
+
+        </div>
+
+        <!-- Tombol Hitung -->
+        <button id="calculateBtn"
+                class="w-full bg-blue-600 text-white py-3 px-4 mt-8 rounded-lg font-semibold text-lg hover:bg-blue-700 active:bg-blue-800 transition duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+            Hitung Nilai Akhir
+        </button>
+
+        <!-- Area Hasil -->
+        <div id="result" class="mt-8 border-t-2 border-gray-200 pt-6 text-center" style="display: none;">
+            <h3 class="text-lg font-medium text-gray-800">
+                Total Nilai Akhir Anda
+            </h3>
+            <p id="totalScoreDisplay" class="text-5xl font-bold text-blue-700 my-2">
+                0.00
+            </p>
+            <p id="gradeDisplay" class="text-2xl font-semibold text-gray-700">
+                Nilai Huruf: -
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // Menunggu hingga seluruh konten HTML dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mendapatkan referensi ke elemen-elemen
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resultDiv = document.getElementById('result');
+            const totalScoreDisplay = document.getElementById('totalScoreDisplay');
+            const gradeDisplay = document.getElementById('gradeDisplay');
+
+            // Definisikan bobot
+            const weights = {
+                prePost: 0.10,
+                laporanKasus: 0.10,
+                referat: 0.10,
+                bst: 0.05,
+                tutorial: 0.05,
+                minicec: 0.10,
+                dops: 0.05,
+                longCase: 0.15,
+                ujianSlide: 0.30
+            };
+
+            // Tambahkan event listener ke tombol 'Hitung'
+            calculateBtn.addEventListener('click', () => {
+                // Fungsi untuk mendapatkan nilai dari input, default ke 0 jika kosong
+                const getValue = (id) => parseFloat(document.getElementById(id).value) || 0;
+
+                // Mengambil semua nilai
+                const scores = {
+                    prePost: getValue('prePost'),
+                    laporanKasus: getValue('laporanKasus'),
+                    referat: getValue('referat'),
+                    bst: getValue('bst'),
+                    tutorial: getValue('tutorial'),
+                    minicec: getValue('minicec'),
+                    dops: getValue('dops'),
+                    longCase: getValue('longCase'),
+                    ujianSlide: getValue('ujianSlide')
+                };
+
+                // Menghitung total nilai
+                let totalScore = 0;
+                totalScore += scores.prePost * weights.prePost;
+                totalScore += scores.laporanKasus * weights.laporanKasus;
+                totalScore += scores.referat * weights.referat;
+                totalScore += scores.bst * weights.bst;
+                totalScore += scores.tutorial * weights.tutorial;
+                totalScore += scores.minicec * weights.minicec;
+                totalScore += scores.dops * weights.dops;
+                totalScore += scores.longCase * weights.longCase;
+                totalScore += scores.ujianSlide * weights.ujianSlide;
+
+                // Mendapatkan nilai huruf
+                const grade = getGrade(totalScore);
+                
+                // Menampilkan hasil
+                totalScoreDisplay.innerText = totalScore.toFixed(2); // Tampilkan 2 angka desimal
+                gradeDisplay.innerText = `Nilai Huruf: ${grade}`;
+                
+                // Atur warna nilai huruf
+                setGradeColor(grade);
+
+                // Tampilkan blok hasil
+                resultDiv.style.display = 'block';
+            });
+
+            // Fungsi untuk menentukan nilai huruf berdasarkan skor
+            function getGrade(score) {
+                if (score >= 85) return 'A';
+                if (score >= 80) return 'A-';
+                if (score >= 75) return 'B+';
+                if (score >= 70) return 'B';
+                if (score >= 65) return 'B-';
+                if (score >= 60) return 'C+';
+                if (score >= 55) return 'C';
+                if (score >= 40) return 'D';
+                return 'E';
+            }
+
+            // Fungsi untuk mengatur warna teks nilai huruf
+            function setGradeColor(grade) {
+                gradeDisplay.classList.remove('text-green-600', 'text-yellow-600', 'text-red-600', 'text-gray-700');
+                if (['A', 'A-', 'B+', 'B'].includes(grade)) {
+                    gradeDisplay.classList.add('text-green-600');
+                } else if (['B-', 'C+', 'C'].includes(grade)) {
+                    gradeDisplay.classList.add('text-yellow-600');
+                } else {
+                    gradeDisplay.classList.add('text-red-600');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
