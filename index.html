@@ -48,37 +48,27 @@
                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
             </div>
 
-            <!-- 2. Laporan Kasus (10%) -->
+            <!-- 2. Laporan Kasus (15%) -->
             <div>
                 <label for="laporanKasus" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
                     <span>Laporan Kasus</span>
-                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">10%</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">15%</span>
                 </label>
                 <input type="number" id="laporanKasus" min="0" max="100" placeholder="0-100"
                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
             </div>
 
-            <!-- 3. Referat/JR (10%) -->
+            <!-- 3. Referat/JR (15%) -->
             <div>
                 <label for="referat" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
                     <span>Referat / Jurnal Reading</span>
-                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">10%</span>
+                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">15%</span>
                 </label>
                 <input type="number" id="referat" min="0" max="100" placeholder="0-100"
                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
             </div>
 
-            <!-- 4. BST/MR/Visite (5%) -->
-            <div>
-                <label for="bst" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
-                    <span>BST / MR / Visite</span>
-                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">5%</span>
-                </label>
-                <input type="number" id="bst" min="0" max="100" placeholder="0-100"
-                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
-            </div>
-
-            <!-- 5. Tutorial Klinik (5%) -->
+            <!-- 4. Tutorial Klinik (5%) -->
             <div>
                 <label for="tutorial" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
                     <span>Tutorial Klinik</span>
@@ -88,7 +78,7 @@
                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
             </div>
 
-            <!-- 6. Rerata 2 Mini-CEX (10%) -->
+            <!-- 5. Rerata 2 Mini-CEX (10%) -->
             <div>
                 <label for="minicec" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
                     <span>Rerata 2 Mini-CEX</span>
@@ -98,17 +88,7 @@
                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
             </div>
 
-            <!-- 7. DOPS (5%) -->
-            <div>
-                <label for="dops" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
-                    <span>DOPS</span>
-                    <span class="text-xs font-normal text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">5%</span>
-                </label>
-                <input type="number" id="dops" min="0" max="100" placeholder="0-100"
-                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
-            </div>
-
-            <!-- 8. Long Case (15%) -->
+            <!-- 6. Long Case (15%) -->
             <div>
                 <label for="longCase" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
                     <span>Long Case</span>
@@ -118,7 +98,7 @@
                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition duration-200">
             </div>
 
-            <!-- 9. Ujian Slide (30%) -->
+            <!-- 7. Ujian Slide (30%) -->
             <div>
                 <label for="ujianSlide" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-800">
                     <span>Ujian Slide</span>
@@ -164,12 +144,10 @@
             // Definisikan bobot
             const weights = {
                 prePost: 0.10,
-                laporanKasus: 0.10,
-                referat: 0.10,
-                bst: 0.05,
+                laporanKasus: 0.15,
+                referat: 0.15,
                 tutorial: 0.05,
                 minicec: 0.10,
-                dops: 0.05,
                 longCase: 0.15,
                 ujianSlide: 0.30
             };
@@ -221,22 +199,22 @@
             // Fungsi untuk menentukan nilai huruf berdasarkan skor
             function getGrade(score) {
                 if (score >= 85) return 'A';
-                if (score >= 80) return 'A-';
-                if (score >= 75) return 'B+';
-                if (score >= 70) return 'B';
-                if (score >= 65) return 'B-';
-                if (score >= 60) return 'C+';
-                if (score >= 55) return 'C';
-                if (score >= 40) return 'D';
+                if (score >= 80) return 'B+';
+                if (score >= 75) return 'B';
+                if (score >= 70) return 'C+';
+                if (score >= 65) return 'C';
+                if (score >= 60) return 'D+';
+                if (score >= 55) return 'D';
+                if (score >= 40) return 'E';
                 return 'E';
             }
 
             // Fungsi untuk mengatur warna teks nilai huruf
             function setGradeColor(grade) {
                 gradeDisplay.classList.remove('text-green-600', 'text-yellow-600', 'text-red-600', 'text-gray-700');
-                if (['A', 'A-', 'B+', 'B'].includes(grade)) {
+                if (['A', 'B+', 'B'].includes(grade)) {
                     gradeDisplay.classList.add('text-green-600');
-                } else if (['B-', 'C+', 'C'].includes(grade)) {
+                } else if (['C+', 'C'].includes(grade)) {
                     gradeDisplay.classList.add('text-yellow-600');
                 } else {
                     gradeDisplay.classList.add('text-red-600');
